@@ -43,7 +43,7 @@ public abstract class ParticleEngineAsyncMixin {
 
 	@Shadow protected abstract void updateCount(ParticleLimit group, int count);
 
-	@WrapOperation(method = "<init>", at = @At(value = "INVOKE", target = "com/google/common/collect/Maps.newIdentityHashMap ()Ljava/util/IdentityHashMap;"))
+	@WrapOperation(method = "<init>", at = @At(value = "NEW", target = "java/util/IdentityHashMap"))
 	private IdentityHashMap<?, ?> particle_core_setupSynchronizedParticleMap(Operation<IdentityHashMap<?, ?>> original) {
 		return new SynchronizedIdentityHashMap<>(original.call());
 	}
